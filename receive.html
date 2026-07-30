@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhận ảnh</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow-container"></div>
+
+<div class="container fade-in">
+    <h1>🎉 Cảm ơn bạn!</h1>
+    <p>Nhấn nút bên dưới để nhận ảnh nhé.</p>
+    <a href="https://drive.google.com/drive/folders/1ziDNNg4urr6xts5almCxpGH1-Kl9r4tV?usp=sharing" target="_blank" class="btn">📸 NHẬN ẢNH NGAY</a>
+</div>
+
+<script src="snow.js"></script>
+<script>
+    // Dọn dẹp trạng thái khi đã nhận ảnh thành công
+    sessionStorage.removeItem("followTime");
+    sessionStorage.removeItem("noticeStartTime");
+</script>
+
+</body>
+</html>

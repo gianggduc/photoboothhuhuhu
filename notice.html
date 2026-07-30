@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đang xử lý...</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow-container"></div>
+
+<div class="container fade-in">
+    <div class="loader" id="loaderSpinner"></div>
+    <h2 class="wait-text" id="waitText">Chờ xíu nhaa</h2>
+    <p class="sub-text" id="subText">Vui lòng follow fanpage rồi quay lại trang để nhận ảnh nha</p>
+    
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+        <div class="runner" id="runner" style="transform: translateX(-50%) scaleX(-1);">🏃‍♀️</div>
+    </div>
+</div>
+
+<script src="snow.js"></script>
+<script>
+    const TOTAL_TIME = 30000; // 30 seconds
+    let startTime = Number(sessionStorage.getItem("noticeStartTime"));
+    if (!startTime) {
+        startTime = Date.now();
+        sessionStorage.setItem("noticeStartTime", startTime);
+    }
+
+    const progressBar = document.getElementById("progressBar");
+    const runner = document.getElementById("runner");
+    const waitText = document.getElementById("waitText");
+    const subText = document.getElementById("subText");
+    const loaderSpinner = document.getElementById("loaderSpinner");
+
+    function updateProgress() {
+        const elapsed = Date.now() - startTime;
+        let progress = Math.min((elapsed / TOTAL_TIME) * 100, 100);
+        
+        progressBar.style.width = progress + "%";
+        runner.style.left = progress + "%";
+
+        if (progress >= 100) {
+            // Thay đổi icon thành cô gái tốt nghiệp cầm học bổng
+            runner.innerHTML = "👩‍🎓📜";
+            runner.style.transform = "translateX(-50%) scale(1.3) scaleX(1)";
+            runner.style.transition = "all 0.5s ease";
+            
+            waitText.innerText = "Chúc mừng bạn!";
+            subText.innerText = "Ảnh đã tới nơi rồi đây 🥳🥳🥳";
+            loaderSpinner.style.display = "none";
+            
+            setTimeout(() => {
+                sessionStorage.removeItem("noticeStartTime");
+                window.location.href = "receive.html";
+            }, 3000); // Đợi 3s để người dùng xem hiệu ứng
+        } else {
+            requestAnimationFrame(updateProgress);
+        }
+    }
+
+    requestAnimationFrame(updateProgress);
+</script>
+
+</body>
+</html>

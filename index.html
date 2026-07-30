@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nhận ảnh photobooth</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow-container"></div>
+
+<div class="container fade-in">
+    <img src="logo.png" class="shake-logo" alt="Logo" style="width: 100px; margin: 0 auto 15px auto; display: block;" onerror="this.style.display='none'">
+    <h1 style="display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 28px;">
+        Nhận ảnh ở đây nha <span class="shake-icon">📸</span>
+    </h1>
+    <p>Hãy Follow Fanpage chúng mình rồi quay lại trang này để nhận ảnh nhé ❤️</p>
+    <div style="margin: 20px 0;">
+        <img src="qrcode.png" alt="QR Code" style="width: 150px; border-radius: 12px; border: 4px solid rgba(255,255,255,0.2); margin-bottom: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+    </div>
+    <button id="followBtn">Follow Fanpage</button>
+</div>
+
+<script src="snow.js"></script>
+<script>
+    const followLink = "http://facebook.com/SMAEMedia.HaUI?locale=vi_VN";
+    const followBtn = document.getElementById("followBtn");
+
+    function checkFollowStatus(){
+        const followTime = Number(sessionStorage.getItem("followTime"));
+        if(!followTime) return;
+
+        // Nếu đã bấm follow thì chuyển sang trang chờ
+        window.location.href = "notice.html";
+    }
+
+    followBtn.onclick = function(){
+        sessionStorage.setItem("followTime", Date.now());
+        window.open(followLink, "_blank");
+    }
+
+    window.addEventListener("pageshow", checkFollowStatus);
+    window.addEventListener("focus", checkFollowStatus);
+    document.addEventListener("visibilitychange", function () {
+        if (!document.hidden) {
+            checkFollowStatus();
+        }
+    });
+
+    checkFollowStatus();
+</script>
+
+</body>
+</html>
